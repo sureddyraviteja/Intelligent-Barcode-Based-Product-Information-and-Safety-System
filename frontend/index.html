@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Barcode-Based Product Information and Safety System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🛒 Intelligent Barcode-Based Product Information and Safety System</h1>
+        <p>Scan products, get AI recommendations, find stores in your city</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showPage('scanner', this)">📷 Scanner</button>
+        <button class="nav-btn" onclick="showPage('chat', this)">🤖 AI Assistant</button>
+        <button class="nav-btn" onclick="showPage('stores', this)">📍 Stores</button>
+        <button class="nav-btn" onclick="showPage('products', this)">📦 All Products</button>
+    </nav>
+
+    <main>
+
+        <!-- SCANNER PAGE -->
+        <div id="page-scanner" class="page active">
+            <div class="card">
+                <h2>📷 Scan or Enter Barcode</h2>
+                <div id="reader"></div>
+                <div class="manual-entry">
+                    <input type="text" id="barcode-input" placeholder="Enter barcode manually... (try: 1001 to 1015)" />
+                    <button onclick="searchBarcode()">Search</button>
+                </div>
+
+                <div class="upload-area" onclick="document.getElementById('img-upload').click()">
+                    <input type="file" id="img-upload" accept="image/*" onchange="handleImageUpload(event)" />
+                    <div style="font-size:2rem">📷</div>
+                    <p>Click to upload product image — AI will identify it</p>
+                </div>
+                <img id="preview-img" style="display:none" />
+            </div>
+
+            <div id="scanner-loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching product info...</p>
+            </div>
+
+            <div id="scanner-result" class="hidden">
+                <div class="card product-card">
+                    <div class="product-header">
+                        <div>
+                            <h2 id="p-name"></h2>
+                            <p id="p-brand" class="subtitle"></p>
+                        </div>
+                        <span id="p-grade" class="grade-badge"></span>
+                    </div>
+                    <div class="product-grid">
+                        <div class="info-box"><span>💰 Price</span><strong id="p-price"></strong></div>
+                        <div class="info-box"><span>🔥 Calories</span><strong id="p-calories"></strong></div>
+                        <div class="info-box"><span>💪 Protein</span><strong id="p-protein"></strong></div>
+                        <div class="info-box"><span>🍬 Sugar</span><strong id="p-sugar"></strong></div>
+                    </div>
+                    <p><strong>Category:</strong> <span id="p-category"></span></p>
+                    <p><strong>Ingredients:</strong> <span id="p-ingredients"></span></p>
+                </div>
+
+                <div class="card ai-card">
+                    <h3>🤖 AI Safety Analysis</h3>
+                    <div class="safety-row">
+                        <span>Safety Score:</span>
+                        <span id="p-score" class="score-badge"></span>
+                    </div>
+                    <p><strong>Verdict:</strong> <span id="p-verdict"></span></p>
+                    <p><strong>Allergen Warnings:</strong> <span id="p-allergens"></span></p>
+                    <p><strong>Harmful Additives:</strong> <span id="p-additives"></span></p>
+                    <p><strong>Health Tip:</strong> <span id="p-tip"></span></p>
+                </div>
+
+                <div class="card">
+                    <h3>📍 Available In These Stores</h3>
+                    <div id="p-stores"></div>
+                </div>
+            </div>
+
+            <div id="scanner-error" class="error-card hidden">
+                <p id="scanner-error-msg"></p>
+            </div>
+        </div>
+
+        <!-- CHAT PAGE -->
+        <div id="page-chat" class="page">
+            <div class="card chat-container">
+                <h2>🤖 AI Shopping Assistant</h2>
+                <p class="subtitle">Ask anything — diet recommendations, product locations, price comparisons</p>
+                <div id="chat-messages"></div>
+                <div class="chat-input-row">
+                    <input type="text" id="chat-input" placeholder="e.g. I want high protein snacks under ₹100..."
+                        onkeydown="if(event.key==='Enter') sendChat()" />
+                    <button onclick="sendChat()">Send</button>
+                </div>
+                <div class="quick-prompts">
+                    <button onclick="quickPrompt('I am on a diet, suggest low calorie no sugar products')">🥗 Diet
+                        Products</button>
+                    <button onclick="quickPrompt('I need high protein foods for gym')">💪 High Protein</button>
+                    <button onclick="quickPrompt('Show me cheapest products under ₹50')">💰 Budget Items</button>
+                    <button onclick="quickPrompt('Which store has Maggi noodles and in which aisle?')">📍 Find
+                        Product</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STORES PAGE -->
+        <div id="page-stores" class="page">
+            <div class="card">
+                <h2>📍 Stores in Your City</h2>
+                <div id="stores-list"></div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS PAGE -->
+        <div id="page-products" class="page">
+            <div class="card">
+                <h2>📦 All Products</h2>
+                <input type="text" id="search-products" placeholder="Search products..." oninput="filterProducts()" />
+                <div id="products-list"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
